@@ -10,6 +10,7 @@ export const aj = arcjet({
     shield({ mode: "LIVE" }),
 
     // bot detection - block all bots except search engines
+    detectBot({
       mode: "LIVE",
       allow: [
         "CATEGORY:SEARCH_ENGINE",
