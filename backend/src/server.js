@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import {clerkMiddleware} from "@clerk/express";
+import { clerkMiddleware } from "@clerk/express";
 
 import userRoutes from "./routes/user.route.js";
 import postRoutes from "./routes/post.route.js";
@@ -24,7 +24,7 @@ app.get("/", (req, res) => {
 app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
-app.use("/api/notifications", notificationRoutes); 
+app.use("/api/notifications", notificationRoutes);
 
 app.use((err, req, res) => {
   console.error(err.stack);
@@ -32,12 +32,19 @@ app.use((err, req, res) => {
 });
 
 const startServer = async () => {
-  await connectDB();
-  app.listen(ENV.PORT, () =>
-    console.log("Server is up and runnig on ", ENV.PORT),
-  );
+  try {
+    await connectDB();
+    if (ENV.NODE_ENV !== "production") {
+      app.listen(ENV.PORT, () =>
+        console.log(`Server running on port ${ENV.PORT}`),
+      );
+    }
+  } catch (error) {
+    console.error("Error starting server:", error);
+  }
 };
 
-
-
 startServer();
+
+//exprort por vercel
+export default app;
